@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Soy Sauce | Discover Shoyu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <div id="app">
+        <main class="main-container">
+            <!-- 16:9 History Section -->
+            <section id="history-section" class="history-card clickable">
+                <div class="card-content">
+                    <span class="category-label">Heritage & Tradition</span>
+                    <h1>The History of Shoyu</h1>
+                    <p class="summary">
+                        Over 2,500 years of mastery, from ancient China to the refined barrels of Japan. 
+                        Discover the liquid gold that defined a culture.
+                    </p>
+                    <div class="interaction-hint">
+                        <span class="pulse-icon"></span>
+                        Click to explore the varieties
+                    </div>
+                </div>
+                <div class="card-overlay"></div>
+            </section>
+
+            <!-- Types Section (Hidden initially) -->
+            <section id="types-section" class="types-grid hidden">
+                <div class="type-card" id="type-koikuchi">
+                    <div class="type-image"></div>
+                    <div class="type-info">
+                        <h3>Koikuchi</h3>
+                        <p>The universal standard. Deep, balanced, and rich in aroma.</p>
+                    </div>
+                </div>
+                <div class="type-card" id="type-usukuchi">
+                    <div class="type-image"></div>
+                    <div class="type-info">
+                        <h3>Usukuchi</h3>
+                        <p>Light in color, bold in salt. Preserving the natural beauty of ingredients.</p>
+                    </div>
+                </div>
+                <div class="type-card" id="type-tamari">
+                    <div class="type-image"></div>
+                    <div class="type-info">
+                        <h3>Tamari</h3>
+                        <p>Pure umami essence. Thick, wheat-free, and profoundly deep.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

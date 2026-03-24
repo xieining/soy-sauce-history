@@ -1,0 +1,218 @@
+:root {
+    --bg-color: #0c0908;
+    --accent-gold: #d4af37;
+    --soy-brown: #2d1b14;
+    --soy-light: #4a3228;
+    --parchment: #f5e6d3;
+    --text-dim: #a8a29e;
+    --transition-slow: 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--parchment);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 700;
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+}
+
+/* History Card - 16:9 Aspect Ratio */
+.history-card {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--soy-brown), var(--bg-color));
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.history-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+}
+
+.history-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&q=80&w=2070');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    transition: opacity 0.5s ease;
+}
+
+.history-card:hover::before {
+    opacity: 0.5;
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px;
+    max-width: 800px;
+    background: rgba(12, 9, 8, 0.4);
+    backdrop-filter: blur(4px);
+    border-radius: 20px;
+}
+
+.category-label {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+    display: block;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    margin-bottom: 20px;
+    line-height: 1.1;
+    color: var(--parchment);
+}
+
+.summary {
+    font-size: 1.1rem;
+    color: var(--parchment);
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.interaction-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    transition: opacity 0.3s ease;
+}
+
+.pulse-icon {
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent-gold);
+    border-radius: 50%;
+    position: relative;
+}
+
+.pulse-icon::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+/* Types Section */
+.types-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.types-grid.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.types-grid.hidden {
+    display: none;
+}
+
+.type-card {
+    background: rgba(45, 27, 20, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 24px;
+    padding: 30px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.type-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    background: rgba(45, 27, 20, 0.6);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.type-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--soy-light);
+    border-radius: 16px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
+}
+
+#type-usukuchi .type-image { background-image: url('/images/usukuchi.jpg'); background-position: center; }
+#type-koikuchi .type-image { background-image: url('/images/koikuchi.jpg'); background-position: center; }
+#type-tamari .type-image { background-image: url('/images/tamari.jpg'); background-position: center 30%; }
+
+
+.type-info h3 {
+    color: var(--accent-gold);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.type-info p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .types-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .history-card {
+        aspect-ratio: 9 / 16; /* If on mobile, maybe they want vertical? But requested 16:9 history first. I'll stick to 16:9 or allow it to shrink */
+    }
+}
